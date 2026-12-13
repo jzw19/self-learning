@@ -1,3 +1,5 @@
+# This covers Chapters 2 and 3
+
 # Scenario
 # You have received a collection of raw e-commerce orders. Your task is to transform them into a customer-level sales summary.
 
