@@ -1,5 +1,7 @@
 import numpy as np
 import time
+import random
+import matplotlib.pyplot as plt
 
 # This covers Chapter 4
 
@@ -175,12 +177,112 @@ import time
 # print(f'arr > 0:\n{arr > 0}\n')
 # print(f'np.where(arr > 0, 2, -2):\n{np.where(arr > 0, 2, -2)}\n')
 
-## Other useful methods (similar to built-in methods for Python Lists)
-print(np.array([True, False]).any())
-print(np.array([True, False]).all())
+# ## Other useful methods (similar to built-in methods for Python Lists)
+# print(np.array([True, False]).any())
+# print(np.array([True, False]).all())
 
-arr = np.array([2, 3, 1])
-sorted = arr.sort() # note that NumPy's `ndarray.sort` uses Quicksort by default, and it sorts in-place.
-print(arr)
+# arr = np.array([2, 3, 1])
+# sorted = arr.sort() # note that NumPy's `ndarray.sort` uses Quicksort by default, and it sorts in-place.
+# print(arr)
 
-print(np.unique(np.array([1, 1, 2, 3, 4, 4, 4, 5])))
+# print(np.unique(np.array([1, 1, 2, 3, 4, 4, 4, 5])))
+
+###############################################################################
+# File Input and Output with Arrays
+# np.save and np.load are the workhorse functions for efficiently saving and loading array data on disk. By default, arrays are saved in an uncompressed raw binary format with file extension `.npy`
+# np.savez can be used to save multiple arrays in an uncompressed archive (with file extension `.npz`)
+#   np.savez_compressed can be used to save multiple arrays in a compressed format
+
+###############################################################################
+# Linear Algebra
+# By default, multiplication (using *) is an element-wise product, not a matrix dot product. Use `.dot()` for dot products.
+# x.dot(y) is equivalent to np.dot(x, y)
+# We can also use the `@` symbol (as of Python 3.5) as an infix operator that performs matrix multiplication (dot product)
+# numpy.linalg provides a standard set of matrix decompositions
+
+###############################################################################
+# Pseudorandom Number Generation
+# numpy.random supplements the built-in Python `random` functions
+# Some example functions:
+#   - seed                Seeds the random number generator
+#   - permutation         Returns a random permutation of a sequence, or return a permuted range
+#   - shuffle             Randomly permutes a sequence in-place
+#   - rand                Draw samples from a uniform distribution
+#   - randint             Draw random integers from a given low to high range
+#   - randn               Draw samples from a normal distribution with mean 0 and standard deviation 1 (MATLAB-like interface)
+#   - binomial            Draw samples from a binomial distribution
+#   - normal              Draw samples from a normal (Gaussian) distribution
+#   - beta                Draw samples from a beta distribution
+#   - chisquare           Draw samples from a chi-square distribution
+#   - gamma               Draw samples from a gamma distribution
+#   - uniform             Draw samples from a uniform [0, 1) distribution
+
+###############################################################################
+# # Example - Random Walks
+# position = 0
+# walk = [position]
+# steps = 1000
+# for i in range(steps):
+#   step = 1 if random.randint(0, 1) else -1
+#   position += step
+#   walk.append(position)
+
+# plt.plot(walk[:100])
+# plt.show()
+
+###############################################################################
+# END NOTES
+###############################################################################
+
+############################################
+# Practical Exercise - Sales Data Analysis #
+############################################
+
+# Implement a function named analyze_sales(prices, quantities) that:
+# 1. Accepts two NumPy arrays of equal length.
+# 2. Calculates revenue per product using element-wise multiplication.
+# 3. Applies a 10% discount to every product's revenue.
+# 4. Identifies products with discounted revenue of at least 50.
+# 5. Returns:
+#    - discounted_revenue: the discounted revenue array.
+#    - qualifying_indices: indices of products meeting the threshold.
+#    - total_discounted_revenue: the sum of discounted revenue.
+#    - average_discounted_revenue: the average discounted revenue.
+
+# Constraints:
+# - Use NumPy operations rather than explicit Python loops.
+# - Do not modify the input arrays.
+# - Use Boolean indexing or np.where() to identify qualifying products.
+# - Handle empty input arrays sensibly.
+
+# Test with:
+# prices = np.array([10.0, 20.0, 30.0, 40.0])
+# quantities = np.array([2, 3, 4, 1])
+
+def analyze_sales(prices: np.ndarray, quantities: np.ndarray):
+  if prices.shape != quantities.shape:
+    raise ValueError("prices and quantities must have matching shapes")
+  
+  # Calculate discounted revenue per product using element-wise multiplication
+  discounted_revenue = prices * quantities * 0.9
+
+  # Identify products with discounted revenue of at least 50. Return their indices.
+  qualifying_indices = np.where(discounted_revenue >= 50)[0]
+
+  # Calculate aggregate values
+  total_discounted_revenue = np.sum(discounted_revenue)
+  average_discounted_revenue = (
+    np.average(discounted_revenue)
+    if discounted_revenue.size > 0
+    else None
+  )
+
+  return discounted_revenue, qualifying_indices, total_discounted_revenue, average_discounted_revenue
+
+# prices = np.array([10.0, 20.0, 30.0, 40.0])
+# quantities = np.array([2, 3, 4, 1])
+prices = np.array([])
+quantities = np.array([])
+
+discounted_revenue, qualifying_indices, total_discounted_revenue, average_discounted_revenue = analyze_sales(prices, quantities)
+print(f'\ndiscounted_revenue: {discounted_revenue}\n\nqualifying_indices: {qualifying_indices}\n\ntotal_discounted_revenue: {total_discounted_revenue}\n\naverage_discounted_revenue: {average_discounted_revenue}\n')

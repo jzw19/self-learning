@@ -1,0 +1,9 @@
+transaction_id,customer_id,department,quantity,unit_price,discount
+1001,C001,Electronics,2,150.00,0.10
+1002,C002,Clothing,3,40.00,0.20
+1003,C001,Electronics,1,250.00,
+1004,C003,Groceries,5,12.00,0.05
+1005,C002,Clothing,2,75.00,0.10
+1006,C004,Electronics,3,100.00,0.15
+1007,C003,Groceries,4,20.00,
+1008,C001,Clothing,2,50.00,0.25
